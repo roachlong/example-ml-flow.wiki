@@ -68,7 +68,7 @@ For Windows you can add the location of the dbworkload.exe file (i.e. C:\Users\m
 
 Then execute ```dbworkload --help``` to confirm the installation setup.
 
-## 02 Sample Dataset
+## Sample Dataset
 We're going to use Brandon Harris' [Sparkov Data Generation](https://github.com/namebrandon/Sparkov_Data_Generation) tool, which was added as a submodule of the example-ml-flow repository for demonstration purposes.  We'll generate some sample data in the data/generated folder, creating variables in the terminal shell window to limit the scope of the data.  On Mac variables are assigned like ```my_var="example"``` and on Windows we proceed the variable assignment with a $ symbol ```$my_var="example"```.
 
 So on Mac

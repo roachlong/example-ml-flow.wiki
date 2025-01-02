@@ -36,9 +36,11 @@ python3 -m venv venv
 # and either
 venv/bin/pip3 install psycopg
 venv/bin/pip3 install faker
+venv/bin/pip3 install numpy
 # or
 venv/Scripts/pip3 install psycopg
 venv/Scripts/pip3 install faker
+venv/Scripts/pip3 install numpy
 ```
 
 ## Jupyter Notebook
@@ -82,7 +84,8 @@ customers=10
 days=10
 start_date=$(date +"%m-%d-%Y")
 end_date=$(date -v "+${days}d" +"%m-%d-%Y")
-venv/bin/python3 ./Sparkov_Data_Generation/datagen.py -n ${customers} -o ./data/generated ${start_date} ${end_date})
+cd Sparkov_Data_Generation
+../venv/bin/python ./datagen.py -n ${customers} -o ./data/generated ${start_date} ${end_date})
 ```
 
 And on Windows
@@ -91,5 +94,6 @@ $customers=10
 $days=10
 $start_date=(Get-Date).ToString('MM-dd-yyyy')
 $end_date=(Get-Date).AddDays($days).ToString('MM-dd-yyyy')
-venv/Scripts/python3 ./Sparkov_Data_Generation/datagen.py -n ${customers} -o ./data/generated ${start_date} ${end_date})
+cd Sparkov_Data_Generation
+../venv/Scripts/python ./datagen.py -n ${customers} -o ./data/generated ${start_date} ${end_date}
 ```

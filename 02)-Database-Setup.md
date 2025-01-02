@@ -1,7 +1,7 @@
 ## Database Certificate
 In the environment configuration we initially deployed our database as an insecure cluster, but we'll want to use a secure cluster so we can insert connection management between the application components and our database using a tool called pgbouncer.
 
-1) Create a directory to hold our self-signed certificate ```mkdir -p certs my-safe-directory```
+1) Create directories to hold our self-signed certificate ```mkdir -p certs``` and ```mkdir -p my-safe-directory```
 1) Then run the cockroach commands to generate the certs.
 ```
 cockroach cert create-ca --certs-dir=certs --ca-key=my-safe-directory/ca.key

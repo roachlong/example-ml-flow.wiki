@@ -35,8 +35,10 @@ Then we need to make sure the following packages are installed, which you may wa
 python3 -m venv venv
 # and either
 venv/bin/pip3 install psycopg
+venv/bin/pip3 install faker
 # or
 venv/Scripts/pip3 install psycopg
+venv/Scripts/pip3 install faker
 ```
 
 ## Jupyter Notebook
@@ -65,3 +67,24 @@ source ~/.bashrc
 For Windows you can add the location of the dbworkload.exe file (i.e. C:\Users\myname\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.9_abcdefghijk99\LocalCache\local-packages\Python39\Scripts) to your Windows Path environment variable.  The pip command above should provide the exact path to your local python executables.
 
 Then execute ```dbworkload --help``` to confirm the installation setup.
+
+## 02 Sample Dataset
+We're going to use Brandon Harris' [Sparkov Data Generation](https://github.com/namebrandon/Sparkov_Data_Generation) tool, which was added as a submodule of the example-ml-flow repository for demonstration purposes.  We'll generate some sample data in the data/generated folder, creating variables in the terminal shell window to limit the scope of the data.  On Mac variables are assigned like ```my_var="example"``` and on Windows we proceed the variable assignment with a $ symbol ```$my_var="example"```.
+
+So on Mac
+```
+customers=10
+days=10
+start_date=$(date +"%m-%d-%Y")
+end_date=$(date -v "+${days}d" +"%m-%d-%Y")
+venv/bin/python3 ./Sparkov_Data_Generation/datagen.py -n ${customers} -o ./data/generated ${start_date} ${end_date})
+```
+
+And on Windows
+```
+$customers=10
+$days=10
+$start_date=(Get-Date).ToString('MM-dd-yyyy')
+$end_date=(Get-Date).AddDays($days).ToString('MM-dd-yyyy')
+venv/Scripts/python3 ./Sparkov_Data_Generation/datagen.py -n ${customers} -o ./data/generated ${start_date} ${end_date})
+```

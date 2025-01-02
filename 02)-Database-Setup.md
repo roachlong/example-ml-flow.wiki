@@ -31,8 +31,8 @@ cockroach sql --certs-dir ./certs --url "postgresql://localhost:26257/defaultdb?
 CREATE ROLE "me" WITH LOGIN PASSWORD 'secret';
 GRANT admin TO me;
 """
+```
+Now you can log into the cockroachdb console for your secure cluster using the credentials you provided above at https://localhost:8080/
 
 ## Connection Pool
 TBD
-```
-Now you can log into the cockroachdb console for your secure cluster using the credentials you provided above at https://localhost:8080/

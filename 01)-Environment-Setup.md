@@ -33,7 +33,10 @@ On Mac we can install Python with ```brew install python``` and on Windows you c
 Then we need to make sure the following packages are installed, which you may want to run in a python virtual environment.
 ```
 python3 -m venv venv
+# and either
 venv/bin/pip3 install psycopg
+# or
+venv/Scripts/pip3 install psycopg
 ```
 
 ## Jupyter Notebook
@@ -58,4 +61,7 @@ This is a tool we use to simulate data flowing into cockroach, developed by one 
 echo -e '\nexport PATH=`python3 -m site --user-base`/bin:$PATH' >> ~/.bashrc 
 source ~/.bashrc
 ```
+
 For Windows you can add the location of the dbworkload.exe file (i.e. C:\Users\myname\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.9_abcdefghijk99\LocalCache\local-packages\Python39\Scripts) to your Windows Path environment variable.  The pip command above should provide the exact path to your local python executables.
+
+Then execute ```dbworkload --help``` to confirm the installation setup.

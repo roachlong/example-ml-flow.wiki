@@ -6,6 +6,18 @@ cd example-ml-flow
 git status
 ```
 
+## Docker
+For Mac you can use brew, but if you're on Mac Silicone you may need additional virtualization software such as colima.
+```
+brew install colima
+brew install docker
+docker --version
+colima start
+colima status
+brew install docker-compose
+```
+For Windows you can install Docker Desktop and follow the instructions outlined [here](https://www.geeksforgeeks.org/how-to-install-docker-on-windows/).
+
 ## Cockroach
 If we're executing the PoC as a stand alone lab we can install and run a single node instance of cockroach on our laptops.  For Mac you can install CRDB with ```brew install cockroachdb/tap/cockroach```.  For Windows you can download and extract the latest binary from [here](https://www.cockroachlabs.com/docs/releases), then add the location of the cockroach.exe file (i.e. C:\Users\myname\AppData\Roaming\cockroach) to your Windows Path environment variable.
 

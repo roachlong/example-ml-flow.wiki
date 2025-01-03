@@ -18,6 +18,13 @@ brew install docker-compose
 ```
 For Windows you can install Docker Desktop and follow the instructions outlined [here](https://www.geeksforgeeks.org/how-to-install-docker-on-windows/).
 
+## Minio
+We'll use a container instance of minio to sink CDC data.  First we need to grab the docker version of minio.
+```
+docker pull minio/minio
+```
+Then download the minio command line client.  On Mac you can use ```brew install minio/stable/mc``` and on Windows you can download the client from [here](https://dl.min.io/client/mc/release/windows-amd64/mc.exe), move it into your local filesystem (i.e. C:\Users\myusername\minio) and add the location to your system Path environment variable.  Once done open a new terminal window and execute ```mc --help``` to confirm.
+
 ## Cockroach
 If we're executing the PoC as a stand alone lab we can install and run a single node instance of cockroach on our laptops.  For Mac you can install CRDB with ```brew install cockroachdb/tap/cockroach```.  For Windows you can download and extract the latest binary from [here](https://www.cockroachlabs.com/docs/releases), then add the location of the cockroach.exe file (i.e. C:\Users\myname\AppData\Roaming\cockroach) to your Windows Path environment variable.
 
@@ -85,7 +92,7 @@ days=10
 start_date=$(date +"%m-%d-%Y")
 end_date=$(date -v "+${days}d" +"%m-%d-%Y")
 cd Sparkov_Data_Generation
-../venv/bin/python ./datagen.py -n ${customers} -o ./data/generated ${start_date} ${end_date})
+../venv/bin/python ./datagen.py -n ${customers} -o ../data/generated ${start_date} ${end_date})
 ```
 
 And on Windows
@@ -95,5 +102,5 @@ $days=10
 $start_date=(Get-Date).ToString('MM-dd-yyyy')
 $end_date=(Get-Date).AddDays($days).ToString('MM-dd-yyyy')
 cd Sparkov_Data_Generation
-../venv/Scripts/python ./datagen.py -n ${customers} -o ./data/generated ${start_date} ${end_date}
+../venv/Scripts/python ./datagen.py -n ${customers} -o ../data/generated ${start_date} ${end_date}
 ```

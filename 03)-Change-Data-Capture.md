@@ -17,8 +17,8 @@ And on **Windows** we can use:
 $datadir=(Get-Location).Path + "\data\minio"
 $settings=(Get-Location).Path + "\settings"
 $bucket="transactions"
-$username="me"
-$password="secret"
+$username="minio"
+$password="changeme"
 mkdir -p ${datadir}
 mkdir -p ${settings}
 cp minio-config.env ${settings}\.

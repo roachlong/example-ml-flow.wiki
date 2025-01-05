@@ -26,7 +26,7 @@ cp minio-config.env ${settings}\.
 (Get-Content ${settings}\minio-config.env).Replace('%PASSWORD%', ${password}) | Set-Content ${settings}\minio-config.env
 ```
 
-Then we can start the Minio service for our local storage bucket using docker.
+Then we can start the Minio service for our local storage bucket using docker.  For **Mac**:
 ```
 docker run -dt \
     -p 9000:9000 -p 9001:9001 \
@@ -34,6 +34,16 @@ docker run -dt \
     -v ${settings}/minio-config.env:/etc/config.env \
     -e "MINIO_CONFIG_ENV_FILE=/etc/config.env" \
     --name "myminio" \
+    minio/minio server --console-address ":9001"
+```
+Or for **Windows**:
+```
+docker run -dt `
+    -p 9000:9000 -p 9001:9001 `
+    -v ${datadir}:/mnt/data `
+    -v ${settings}/minio-config.env:/etc/config.env `
+    -e "MINIO_CONFIG_ENV_FILE=/etc/config.env" `
+    --name "myminio" `
     minio/minio server --console-address ":9001"
 ```
 

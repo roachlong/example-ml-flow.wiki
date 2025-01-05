@@ -27,8 +27,8 @@ dbworkload run -w transaction.py -c ${num_connections} --uri "$conn_str" -d $(( 
     --args "{
         \"customers\": ${customers},
         \"days\": ${days},
-        \"batch_size\": ${batch_size},
         \"update_freq\": ${update_freq},
+        \"batch_size\": ${batch_size},
         \"generator_location\": \"${generator_location}\",
         \"data_folder\": \"${data_folder}\"
     }"
@@ -41,8 +41,8 @@ dbworkload run -w transaction.py -c ${num_connections} --uri "$conn_str" -d $(( 
     --args "{
         \"customers\": ${customers},
         \"days\": ${days},
-        \"batch_size\": ${batch_size},
         \"update_freq\": ${update_freq},
+        \"batch_size\": ${batch_size},
         \"generator_location\": \"${generator_location}\",
         \"data_folder\": \"${data_folder}\"
     }"

@@ -39,11 +39,11 @@ $generator_location=(Get-Location).Path + "\Sparkov_Data_Generation"
 $data_folder=(Get-Location).Path + "\data\generated"
 dbworkload run -w transaction.py -c ${num_connections} --uri "$conn_str" -d $(( ${duration} * 60 )) `
     --args "{
-        \"customers\": ${customers},
-        \"days\": ${days},
-        \"update_freq\": ${update_freq},
-        \"batch_size\": ${batch_size},
-        \"generator_location\": \"${generator_location}\",
-        \"data_folder\": \"${data_folder}\"
+        ""customers"": ${customers},
+        ""days"": ${days},
+        ""update_freq"": ${update_freq},
+        ""batch_size"": ${batch_size},
+        ""generator_location"": ""${generator_location}"",
+        ""data_folder"": ""${data_folder}""
     }"
 ```

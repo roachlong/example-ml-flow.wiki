@@ -4,8 +4,8 @@ First we need to create a directory for our local storage bucket and configure t
 datadir=$(pwd)/data/minio
 settings=$(pwd)/settings
 bucket=transactions
-username=me
-password=secret
+username=minio
+password=changeme
 mkdir -p ${datadir}
 mkdir -p ${settings}
 cp minio-config.env ${settings}/.
@@ -41,7 +41,7 @@ Or for **Windows**:
 docker run -dt `
     -p 9000:9000 -p 9001:9001 `
     -v ${datadir}:/mnt/data `
-    -v ${settings}/minio-config.env:/etc/config.env `
+    -v ${settings}\minio-config.env:/etc/config.env `
     -e "MINIO_CONFIG_ENV_FILE=/etc/config.env" `
     --name "myminio" `
     minio/minio server --console-address ":9001"

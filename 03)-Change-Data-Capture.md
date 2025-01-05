@@ -1,5 +1,5 @@
 ## Local Storage Bucket
-First we need to create a directory for our local storage bucket and configure the credentials for Minio.  On Mac we can define the directory path as
+First we need to create a directory for our local storage bucket and configure the credentials for Minio.  On **Mac** we can define the configuration with the following:
 ```
 datadir=$(pwd)/data/minio
 settings=$(pwd)/settings
@@ -12,7 +12,7 @@ cp minio-config.env ${settings}/.
 sed -i "" "s/%USERNAME%/me/g" ${settings}/minio-config.env
 sed -i "" "s/%PASSWORD%/secret/g" ${settings}/minio-config.env
 ```
-And on Windows we can use
+And on **Windows** we can use:
 ```
 $datadir=(Get-Location).Path + "\data\minio"
 $settings=(Get-Location).Path + "\settings"

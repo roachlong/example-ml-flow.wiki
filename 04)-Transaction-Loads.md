@@ -6,7 +6,7 @@ The number of connections we want to use during the simulation is a function of 
 nodes=1
 vCPUs_per_node=2
 num_connections=$(( ${nodes} * ${vCPUs_per_node} * 4 ))
-conn_str="postgresql://localhost:26257/defaultdb?sslmode=require&sslcert=certs%2Fclient.root.crt&sslkey=certs%2Fclient.root.key&sslrootcert=certs%2Fca.crt"
+conn_str="postgresql://root@localhost:26257/defaultdb?sslmode=require&sslcert=certs%2Fclient.root.crt&sslkey=certs%2Fclient.root.key&sslrootcert=certs%2Fca.crt"
 ```
 
 The process will execute a number of iterations based on the duration of the simulation, which is the total number of minutes you want credit card transactions to be generated.  Each iteration will simulate transactions for a set number of customers over a set number of days, each having a minimum of 10 according to the Sparkov data generation.  We also included an update frequency for the percentage of transactions that should include a change to customer and/or merchant data.  Finally, transactions are batched together in a multi-value insert statement to increase throughput to the database, which is controlled by the batch size parameter.
@@ -23,7 +23,7 @@ Now we can execute the simulation using the above configuration.  But we also ne
 ```
 generator_location=$(pwd)/Sparkov_Data_Generation
 data_folder=$(pwd)/data/generated
-dbworkload run -w transaction.py -c ${num_connections} --uri "$conn_str" -d $(( ${duration} * 60 )) \
+dbworkload run -w transactionmac.py -c ${num_connections} --uri "$conn_str" -d $(( ${duration} * 60 )) \
     --args "{
         \"customers\": ${customers},
         \"days\": ${days},
@@ -37,7 +37,7 @@ And on **Windows** we can use:
 ```
 $generator_location=(Get-Location).Path + "\Sparkov_Data_Generation"
 $data_folder=(Get-Location).Path + "\data\generated"
-dbworkload run -w transaction.py -c ${num_connections} --uri "$conn_str" -d $(( ${duration} * 60 )) `
+dbworkload run -w transactionwin.py -c ${num_connections} --uri "$conn_str" -d $(( ${duration} * 60 )) `
     --args "{
         ""customers"": ${customers},
         ""days"": ${days},
@@ -46,4 +46,13 @@ dbworkload run -w transaction.py -c ${num_connections} --uri "$conn_str" -d $(( 
         ""generator_location"": ""${generator_location}"",
         ""data_folder"": ""${data_folder}""
     }"
+```
+
+Once you've finished executing the workload and the CDC data files are available in MinIO you may want to pause the job to avoid generating arbitrary RESOLVED files every second.  Look in https://localhost:8080/#/jobs?type=5 to find the job id for your change feed, i.e. 1035550059781554177
+```
+cockroach sql --url "$conn_str" -e "pause job 1035550059781554177;"
+```
+And then you can resume the change feed if you want to simulate another batch of transactions.
+```
+cockroach sql --url "$conn_str" -e "resume job 1035550059781554177;"
 ```

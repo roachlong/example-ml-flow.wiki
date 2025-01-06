@@ -4,8 +4,8 @@ Now that we can load the data into a storage bucket we'll continue with the next
 <img height="250" alt="image" src="https://github.com/user-attachments/assets/0b2ae7c2-7bb7-4e5e-8f15-6c6c3a9449ed" />
 <img height="250" alt="image" src="https://github.com/user-attachments/assets/9795fe03-4253-401b-8756-94a1d14b7b8a" />
 <img height="250" alt="image" src="https://github.com/user-attachments/assets/ca6f61ea-2820-4388-83e4-fea1fbf0f486" />
-<img height="250" alt="image" src="https://github.com/user-attachments/assets/e110b3fc-cb49-4010-8e50-786122a76ffc" />
-<img height="250" alt="image" src="https://github.com/user-attachments/assets/95d1718d-78a7-4904-a692-5cb64c2ef122" />
+<!--img height="250" alt="image" src="https://github.com/user-attachments/assets/e110b3fc-cb49-4010-8e50-786122a76ffc" />
+<img height="250" alt="image" src="https://github.com/user-attachments/assets/95d1718d-78a7-4904-a692-5cb64c2ef122" /-->
 <img height="250" alt="image" src="https://github.com/user-attachments/assets/9578e014-b1e9-4688-8105-440b19066597" />
 
 An email similar to the following from **Snowflake Computing** should arrive in your inbox.  Click the button to activate the trial account.
@@ -16,5 +16,5 @@ An email similar to the following from **Snowflake Computing** should arrive in 
 ## Stage Data
 After activating your account you should see a screen similar to below where you can select to start loading files from your local storage bucket, which will provide you with a quick start to upload local files.
 
-<img height="350" alt="Screenshot 2025-01-06 at 9 49 43 AM" src="https://github.com/user-attachments/assets/f276bfe8-6448-49fc-bccc-6344c89a428d" />
-<img height="350" alt="Screenshot 2025-01-06 at 9 58 02 AM" src="https://github.com/user-attachments/assets/7892a780-c72f-48c2-8639-a375032d12e3" />
+<img height="250" alt="Screenshot 2025-01-06 at 9 49 43 AM" src="https://github.com/user-attachments/assets/f276bfe8-6448-49fc-bccc-6344c89a428d" />
+<img height="250" alt="Screenshot 2025-01-06 at 9 58 02 AM" src="https://github.com/user-attachments/assets/7892a780-c72f-48c2-8639-a375032d12e3" />

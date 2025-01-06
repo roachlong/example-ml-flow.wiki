@@ -71,11 +71,10 @@ cockroach sql --url "$conn_str" -e """
 CREATE CHANGEFEED FOR TABLE address, city_loc, customer, merchant, transaction
 INTO 's3://${bucket}?AWS_ACCESS_KEY_ID=${username}&AWS_SECRET_ACCESS_KEY=${password}&AWS_ENDPOINT=http://localhost:9000&AWS_REGION=us-east-1'
 WITH
-    compression='gzip',
     diff,
     envelope='wrapped',
     format='json',
-    initial_scan='yes',
+    initial_scan='no',
     mvcc_timestamp,
     resolved='${resolved}s',
     min_checkpoint_frequency='${min_checkpoint_frequency}s',

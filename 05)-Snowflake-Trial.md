@@ -1,0 +1,1 @@
+Now that we can load the data into a storage bucket we'll continue with the next step to pull the data into Snowflake.  First we'll need to sign up for a trial enterprise account for AWS US West (Oregon) at https://signup.snowflake.com/?utm_cta=website-learn-snowflake-university_dlkw.  They will send an email to register your trial account.

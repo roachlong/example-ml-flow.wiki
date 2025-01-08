@@ -58,9 +58,9 @@ Now we can connect our local CockroachDB database with our local MinIO storage b
 
 If we want higher throughput for a high volume change feed then we should use larger durations for the resolved setting.  However, if we want lower latency then we should consider smaller durations for the resolved setting.  One point to note; change feed events are emitted at a rate determined by the minimum checkpoint frequency, which defaults to 30sec.  If we want our resolved setting to be less than 30sec then we'll need to change the minimum checkpoint frequency to be less than or equal to the resolved setting.
 
-For the purposes of this workshop we will be generating credit card transactions for a small number of customers in rapid succession.  Therefore we'll set the resolved duration arbitrarily low in order to avoid consistency gaps with customer and merchant updates.  We'll store these settings as variables in the terminal shell window.  On Mac variables are assigned like ```my_var="example"``` and on Windows we proceed the variable assignment with a $ symbol ```$my_var="example"```.
+For the purposes of this workshop we will be generating credit card transactions for a small number of customers in rapid succession.  Therefore we'll set the resolved duration arbitrarily low in order to avoid consistency gaps with customer and merchant updates, but we'll also make it a multiple of the minimum checkpoint frequency to guarantee multiple files are written between resolutions.  We'll store these settings as variables in the terminal shell window.  On Mac variables are assigned like ```my_var="example"``` and on Windows we proceed the variable assignment with a $ symbol ```$my_var="example"```.
 ```
-resolved=1
+resolved=3
 min_checkpoint_frequency=1
 conn_str="postgresql://localhost:26257/defaultdb?sslmode=require&sslcert=certs%2Fclient.root.crt&sslkey=certs%2Fclient.root.key&sslrootcert=certs%2Fca.crt"
 ```

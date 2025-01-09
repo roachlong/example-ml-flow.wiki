@@ -11,7 +11,7 @@ conn_str="postgresql://root@localhost:26257/defaultdb?sslmode=require&sslcert=ce
 
 The process will execute a number of iterations based on the duration of the simulation, which is the total number of minutes you want credit card transactions to be generated.  Each iteration will simulate transactions for a set number of customers over a set number of days, each having a minimum of 10 according to the Sparkov data generation.  We also included an update frequency for the percentage of transactions that should include a change to customer and/or merchant data.  Finally, transactions are batched together in a multi-value insert statement to increase throughput to the database, which is controlled by the batch size parameter.
 ```
-duration=10
+duration=1
 customers=256
 days=10
 update_freq=10
